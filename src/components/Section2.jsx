@@ -9,13 +9,16 @@ const Section2 = () => {
   const slideCount = slidesData.length;
   const timeoutRef = useRef();
 
+  const slidesToShow = 3;
+  const totalSlides = Math.ceil(slideCount / slidesToShow);
+
   useEffect(() => {
     const timeout = setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % Math.ceil(slideCount / 3));
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
     }, 5000);
     timeoutRef.current = timeout;
     return () => clearTimeout(timeout);
-  }, [currentSlide, slideCount]);
+  }, [currentSlide, totalSlides]);
 
   const handleNext = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -27,8 +30,6 @@ const Section2 = () => {
     clearTimeout(timeoutRef.current);
   };
 
-  const slidesToShow = 3;
-  const totalSlides = Math.ceil(slideCount / slidesToShow);
 
   const getVisibleSlides = () => {
     const start = currentSlide * slidesToShow;
@@ -78,8 +79,8 @@ const Section2 = () => {
                       style={{ flex: `0 0 ${100 / slidesToShow}%` }}
                     >
                       <div className="card-img-container">
-                        <img className="cardImg" src={slide.image} alt={slide.title} />
-                      </div>
+                            <img className="cardImg" src={slide.image} alt={slide.title} loading="lazy" decoding="async" />
+                          </div>
                       <div className="content">
                         <h1>{slide.title}</h1>
                         <h3>{slide.description}</h3>
@@ -88,6 +89,8 @@ const Section2 = () => {
                         <img
                           src={redirectArrow}
                           alt="Redirect"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </a>
                     </div>

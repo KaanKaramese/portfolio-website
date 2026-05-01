@@ -2,7 +2,7 @@ export const i18n = {
   section1: {
     name: "Kaan Karameşe",
     title: "Frontend Developer",
-    aboutText: "Hello, I am a software engineer based in Istanbul. I graduated from Bogazici University in July with a GPA of 3.51. I specialize in React framework and have experience working with Java Springboot framework.",
+    aboutText: "Hello, I am a software engineer based in Istanbul. I graduated from Bogazici University in July 2023 with a GPA of 3.51. I specialize in React framework and have experience working with Java Springboot framework.",
     currentJob: "Full-stack developer at Yapı Kredi Teknoloji",
     downloadButton: "Download PDF",
   },

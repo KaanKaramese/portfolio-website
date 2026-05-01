@@ -21,16 +21,23 @@ const Section5 = () => {
           {i18n.section5.title}
         </h1>
         <div className="carousel-container">
-          <div
-            className="prev-slide"
-            onClick={currentSlide > 0 ? handlePrev : null}
+          <button
+            className="carousel-control prev-slide"
+            onClick={handlePrev}
+            disabled={currentSlide === 0}
+            aria-label="Previous slide"
             style={{
+              background: "none",
+              border: "none",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               cursor: currentSlide > 0 ? "pointer" : "not-allowed",
               opacity: currentSlide > 0 ? 1 : 0.5,
             }}
           >
             <FaChevronLeft size={25} color="white" className="arrow-icon" />
-          </div>
+          </button>
           <div className="center">
             <div className="wrapper">
               <div
@@ -47,7 +54,7 @@ const Section5 = () => {
                     key={index}
                     style={{ flex: "0 0 33.33333333333333%" }}
                   >
-                    <img alt={title} />
+                    <div className="card-image-placeholder" aria-hidden="true" />
                     <div className="content">
                       <h1>{title}</h1>
                       <h3>{i18n.section5.cardDescriptions[index]}</h3>
@@ -57,16 +64,23 @@ const Section5 = () => {
               </div>
             </div>
           </div>
-          <div
-            className="next-slide"
-            onClick={currentSlide < slideCount - 1 ? handleNext : null}
+          <button
+            className="carousel-control next-slide"
+            onClick={handleNext}
+            disabled={currentSlide === slideCount - 1}
+            aria-label="Next slide"
             style={{
+              background: "none",
+              border: "none",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
               cursor: currentSlide < slideCount - 1 ? "pointer" : "not-allowed",
               opacity: currentSlide < slideCount - 1 ? 1 : 0.5,
             }}
           >
             <FaChevronRight size={25} color="white" className="arrow-icon" />
-          </div>
+          </button>
         </div>
         {/* Carousel Indicators */}
         <div className="carousel-indicators">

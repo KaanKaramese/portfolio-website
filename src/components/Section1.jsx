@@ -51,8 +51,8 @@ const Section1 = () => {
           <div className="download-container">
             <a
               className="download"
-              href="/file/Kaan Karameşe Resume.pdf"
-              download
+              href="/Kaan-Karamese-Resume.pdf"
+              download="Kaan-Karamese-Resume.pdf"
             >
               <button className="download_btn up">
                 {i18n.section1.downloadButton}
